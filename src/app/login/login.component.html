@@ -1,0 +1,61 @@
+<div class="form-container">
+  <div class="form-rotate">
+    <div class="form">
+      <h2 class="center">Login Form</h2>
+      <form (ngSubmit)="onSubmit(loginForm)" #loginForm="ngForm">
+        <!-- Username Field -->
+        <mat-form-field appearance="fill" class="input">
+          <mat-label>Username</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <input
+            matInput
+            type="text"
+            name="username"
+            [(ngModel)]="username"
+            required
+            minlength="3"
+            #usernameInput="ngModel"
+          />
+          <mat-error *ngIf="usernameInput.errors?.['required']">Username is required</mat-error>
+          <mat-error *ngIf="usernameInput.errors?.['minlength']">Username must be at least 3 characters long</mat-error>
+        </mat-form-field>
+
+        <!-- Password Field -->
+        <mat-form-field appearance="fill" class="input">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            name="password"
+            [(ngModel)]="password"
+            required
+            minlength="8"
+            #passwordInput="ngModel"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="'Toggle password visibility'"
+          >
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="passwordInput.errors?.['required']">Password is required</mat-error>
+          <mat-error *ngIf="passwordInput.errors?.['minlength']">Password must be at least 8 characters long</mat-error>
+        </mat-form-field>
+
+        <!-- Buttons -->
+        <div class="buttons center">
+          <button mat-raised-button color="primary" type="submit" [disabled]="!loginForm.form.valid">
+            <mat-icon>login</mat-icon> Login
+          </button>
+          <button mat-raised-button color="warn" type="button">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
